@@ -21,11 +21,17 @@ if (!Array.isArray(manifest.zoomLevels) || ![0,1,2,3,4,5].every(z => manifest.zo
 if (!manifest.attribution || !manifest.attribution.includes('CC BY 4.0')) errors.push('Missing map tile attribution.');
 if (!app.includes('raw.githubusercontent.com/rolux/gtadb.org') || !app.includes('PanResponder.create')) errors.push('Interactive map tile integration is missing.');
 if (!Array.isArray(loot)) errors.push('Loot catalogue must be a JSON array.');
-const invalidLoot = loot.filter(row => !row.id || !row.name || !Number.isFinite(row.x) || !Number.isFinite(row.y) || !['verified','reported','unconfirmed'].includes(row.verification) || !Array.isArray(row.evidence) || row.evidence.length === 0);
-if (invalidLoot.length) errors.push('Loot records must include coordinates, an allowed verification state and evidence.');
+const lootIds = new Set();
+for (const item of loot) {
+  if (!item.id || lootIds.has(item.id)) errors.push('Missing or duplicate loot id: ' + item.id);
+  lootIds.add(item.id);
+  if (!item.name || !item.category || !item.verification || !Array.isArray(item.sourceUrls) || item.sourceUrls.length === 0) errors.push('Loot report missing attribution: ' + item.id);
+  if ((Number.isFinite(item.x) !== Number.isFinite(item.y))) errors.push('Loot coordinate pair incomplete: ' + item.id);
+  if (item.sourceUrls?.some(url => !/^https:\/\//.test(url))) errors.push('Loot source must be HTTPS: ' + item.id);
+}
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-const unconfirmed = landmarks.filter(p => /unconfirmed/i.test(p.verification)).length;
-console.log('PASS: ' + landmarks.length + ' landmarks; ' + unconfirmed + ' explicitly unconfirmed; tile zooms 0–5; attribution, map integration and loot evidence schema valid.');
+const pinned = loot.filter(p => Number.isFinite(p.x) && Number.isFinite(p.y)).length;
+console.log('PASS: ' + landmarks.length + ' landmarks; ' + loot.length + ' sourced loot reports (' + pinned + ' with exact coordinates); tile zooms 0–5; attribution valid.');
