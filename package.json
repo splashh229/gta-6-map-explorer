@@ -9,7 +9,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "map:sync": "bash ./scripts/sync-gtadb.sh",
-    "map:build": "node ./scripts/build-landmarks.js && node ./scripts/build-tile-manifest.js"
+    "map:build": "node ./scripts/build-landmarks.js && node ./scripts/build-tile-manifest.js",
+    "validate:data": "node ./scripts/validate-data.js"
   },
   "dependencies": {
     "expo": "~54.0.0",
