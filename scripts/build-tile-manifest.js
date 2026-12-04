@@ -29,12 +29,20 @@ for (const levelName of fs.readdirSync(path.join(tileRoot, tileSet))) {
 levels.sort((a,b) => a.z-b.z);
 const manifest = {
   ready: levels.length > 0,
-  source: 'GTA VI Map Tiles (CC BY 4.0), gtadb.org and all contributors',
-  tileSet, tileSize: 256,
-  filePattern: '{z}/{z},{y},{x}.jpg',
-  coordinateSystem: { mapWidth: 32768, mapHeight: 32768, originX: 16384, originY: 16384, formula: 'pixelX=(gameX+16384)*mppx; pixelY=(16384-gameY)*mppx; mppx=2^(zoom-5)' },
+  sourceRepository: 'https://github.com/rolux/gtadb.org',
+  tileSet,
+  tileSize: 256,
+  tileFilePattern: '{z}/{z},{y},{x}.jpg',
+  coordinateSystem: 'GTADB GTA VI game metres; X and Y range -16384 to +16384',
+  projection: {
+    originX: -16384,
+    originY: 16384,
+    metresPerPixelAtZoom5: 1,
+    zoomScale: '2^(z-5)'
+  },
   zoomLevels: levels,
-  tileAttribution: 'GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors',\n  landmarkAttribution: 'GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors'
+  tileAttribution: 'GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors',
+  landmarkAttribution: 'GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors'
 };
 fs.writeFileSync(output, JSON.stringify(manifest, null, 2));
 console.log(`Built tile manifest for ${tileSet}: ${levels.map(l => `z${l.z} (${l.count})`).join(', ')}`);
