@@ -25,9 +25,9 @@ The repository's tile ranges for Yanis 18 are:
 - z0: x 0–3, y 0–3
 - z1: x 1–6, y 1–6
 - z2: x 2–12, y 2–12
-- z3: x 5–24, y 5–25
-- z4: x 10–49, y 10–51
-- z5: x 21–99, y 21–103
+- z3: x 5–25, y 5–24
+- z4: x 10–51, y 10–49
+- z5: x 21–103, y 21–99
 
 ## Refresh data on a computer
 
