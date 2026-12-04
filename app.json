@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "GTA 6 Map Explorer",
+    "slug": "gta6-map-explorer",
+    "version": "0.3.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#090B18"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.yourstudio.gta6mapexplorer"
+    },
+    "android": {
+      "package": "com.yourstudio.gta6mapexplorer",
+      "adaptiveIcon": {
+        "backgroundColor": "#090B18"
+      }
+    }
+  }
+}
