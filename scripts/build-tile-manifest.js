@@ -15,34 +15,29 @@ for (const levelName of fs.readdirSync(path.join(tileRoot, tileSet))) {
   const levelPath = path.join(tileRoot, tileSet, levelName);
   if (!fs.statSync(levelPath).isDirectory() || !/^\d+$/.test(levelName)) continue;
   const z = Number(levelName);
-  const coords = fs.readdirSync(levelPath).map(file => {
-    const match = file.match(/^(\d+),(\d+),(\d+)\.jpg$/);
-    return match ? { y: Number(match[2]), x: Number(match[3]) } : null;
+  const coords = fs.readdirSync(levelPath).map(f => {
+    // GTADB's tile filename order is z,y,x (not z,x,y).
+    const m = f.match(/^(\d+),(\d+),(\d+)\.jpg$/);
+    return m ? { y: Number(m[2]), x: Number(m[3]) } : null;
   }).filter(Boolean);
   if (!coords.length) continue;
-  levels.push({
-    z, count: coords.length,
+  levels.push({ z, count: coords.length,
     minX: Math.min(...coords.map(p => p.x)), maxX: Math.max(...coords.map(p => p.x)),
-    minY: Math.min(...coords.map(p => p.y)), maxY: Math.max(...coords.map(p => p.y))
-  });
+    minY: Math.min(...coords.map(p => p.y)), maxY: Math.max(...coords.map(p => p.y)) });
 }
 levels.sort((a,b) => a.z-b.z);
 const manifest = {
   ready: levels.length > 0,
-  sourceRepository: 'https://github.com/rolux/gtadb.org',
+  source: 'GTADB.ORG / GTA VI map tiles by contributors',
   tileSet,
   tileSize: 256,
-  tileFilePattern: '{z}/{z},{y},{x}.jpg',
-  coordinateSystem: 'GTADB GTA VI game metres; X and Y range -16384 to +16384',
-  projection: {
-    originX: -16384,
-    originY: 16384,
-    metresPerPixelAtZoom5: 1,
-    zoomScale: '2^(z-5)'
-  },
+  filePattern: '{z}/{z},{y},{x}.jpg',
   zoomLevels: levels,
-  tileAttribution: 'GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors',
-  landmarkAttribution: 'GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors'
+  mapWidth: 32768,
+  mapHeight: 32768,
+  worldOrigin: [0, 0],
+  coordinateFormula: 'At zoom z: pixelsPerWorldUnit = 2^(z-5); tileX=floor((worldX+16384)*pixelsPerWorldUnit/256); tileY=floor((16384-worldY)*pixelsPerWorldUnit/256).',
+  attribution: 'GTA VI Map Tiles (CC BY 4.0), gtadb.org and all contributors'
 };
 fs.writeFileSync(output, JSON.stringify(manifest, null, 2));
 console.log(`Built tile manifest for ${tileSet}: ${levels.map(l => `z${l.z} (${l.count})`).join(', ')}`);
