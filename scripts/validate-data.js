@@ -16,7 +16,7 @@ for (const item of landmarks) {
   if (!item.status || !item.source || !Array.isArray(item.tags)) errors.push('Missing provenance/status fields: ' + item.id);
 }
 if (!manifest.ready || manifest.tileSet !== 'yanis,18') errors.push('Yanis 18 tile manifest is not ready.');
-if (!Array.isArray(manifest.zoomLevels) || ![0,1,2,3,4,5].every(z => manifest.zoomLevels.includes(z))) errors.push('Expected tile zoom levels 0–5.');
+if (!Array.isArray(manifest.zoomLevels) || ![0,1,2,3,4,5].every(z => manifest.zoomLevels.some(level => typeof level === 'number' ? level === z : level.z === z))) errors.push('Expected tile zoom levels 0–5.');
 if (!manifest.attribution || !manifest.attribution.includes('CC BY 4.0')) errors.push('Missing map tile attribution.');
 if (!app.includes('react-native-webview') || !app.includes('raw.githubusercontent.com/rolux/gtadb.org')) errors.push('Interactive map tile integration is missing.');
 if (errors.length) {
