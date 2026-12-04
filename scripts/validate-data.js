@@ -18,7 +18,7 @@ for (const item of landmarks) {
 }
 if (!manifest.ready || manifest.tileSet !== 'yanis,18') errors.push('Yanis 18 tile manifest is not ready.');
 if (!Array.isArray(manifest.zoomLevels) || ![0,1,2,3,4,5].every(z => manifest.zoomLevels.some(level => level.z === z))) errors.push('Expected tile zoom levels 0–5.');
-if (!manifest.attribution || !manifest.attribution.includes('CC BY 4.0')) errors.push('Missing map tile attribution.');
+if (!((manifest.tileAttribution || manifest.attribution || '').includes('CC BY 4.0'))) errors.push('Missing map tile attribution.');
 if (!app.includes('raw.githubusercontent.com/rolux/gtadb.org') || !app.includes('PanResponder.create')) errors.push('Interactive map tile integration is missing.');
 if (!Array.isArray(loot)) errors.push('Loot catalogue must be a JSON array.');
 const lootIds = new Set();
@@ -26,7 +26,7 @@ for (const item of loot) {
   if (!item.id || lootIds.has(item.id)) errors.push('Missing or duplicate loot id: ' + item.id);
   lootIds.add(item.id);
   if (!item.name || !item.category || !item.verification || !Array.isArray(item.sourceUrls) || item.sourceUrls.length === 0) errors.push('Loot report missing attribution: ' + item.id);
-  if ((Number.isFinite(item.x) !== Number.isFinite(item.y))) errors.push('Loot coordinate pair incomplete: ' + item.id);
+  if (Number.isFinite(item.x) !== Number.isFinite(item.y)) errors.push('Loot coordinate pair incomplete: ' + item.id);
   if (item.sourceUrls?.some(url => !/^https:\/\//.test(url))) errors.push('Loot source must be HTTPS: ' + item.id);
 }
 if (errors.length) {
