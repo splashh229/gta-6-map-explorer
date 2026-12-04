@@ -34,7 +34,7 @@ const manifest = {
   filePattern: '{z}/{z},{y},{x}.jpg',
   coordinateSystem: { mapWidth: 32768, mapHeight: 32768, originX: 16384, originY: 16384, formula: 'pixelX=(gameX+16384)*mppx; pixelY=(16384-gameY)*mppx; mppx=2^(zoom-5)' },
   zoomLevels: levels,
-  attribution: 'GTA VI Map Tiles (CC BY 4.0), gtadb.org and all contributors'
+  tileAttribution: 'GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors',\n  landmarkAttribution: 'GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors'
 };
 fs.writeFileSync(output, JSON.stringify(manifest, null, 2));
 console.log(`Built tile manifest for ${tileSet}: ${levels.map(l => `z${l.z} (${l.count})`).join(', ')}`);
