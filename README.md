@@ -9,6 +9,7 @@ A free Expo / React Native companion app for iPhone and Android with a Vice City
 - Search by landmark, area, category or source ID
 - Category filters and tappable map pins
 - Location detail cards, saved places and found-place progress
+- A separate Loot screen with 17 sourced community reports, source links and explicit accuracy labels
 - Local progress saved on the device with AsyncStorage
 - Import scripts and source attribution documentation
 
@@ -22,7 +23,7 @@ The app uses the public Git repository at https://github.com/rolux/gtadb.org:
 
 The upstream project asks reusers not to fetch live data or media from gtadb.org. This app reads the Git repository's raw tile files for development and the sync script uses Git sparse-checkout / pull. Before public launch, move tile delivery to an owned CDN or a permitted bundled package.
 
-The landmarks are community-mapped points of interest, not a confirmed hidden-loot database. The app preserves community/unconfirmed status and does not claim that a mapped building is a loot pickup. Add cash stashes, weapons, rare vehicles and easter eggs only with attributable evidence and in-game verification.
+The landmarks are community-mapped points of interest, not a confirmed hidden-loot database. The app preserves community/unconfirmed status and does not claim that a mapped building is a loot pickup. The Loot screen currently contains 17 community-reported entries with source links. They are not independently verified in-game, and entries without exact coordinates are intentionally not placed as map pins.
 
 ## Run locally
 
