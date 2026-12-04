@@ -1,62 +1,68 @@
-# GTA 6 Map Explorer — map-data integration
+# Map data setup and attribution
 
-## Selected source
+## Source selected
 
 - Repository: https://github.com/rolux/gtadb.org
 - Landmark data: `map/data/6/landmarks.json`
-- Community raster tiles: `maps/tiles/6/yanis,*`
-- Attribution: **GTA VI Map Tiles (CC BY 4.0) and GTA VI Landmarks Data (CC BY 4.0), gtadb.org and all contributors.**
+- Community map tiles: `maps/tiles/6/yanis,18/`
+- Licence: CC BY 4.0 for landmark data and map tiles
+- Required credit: **GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors** and **GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors**
 
-The upstream README explicitly asks reusers not to scrape its live website. The sync workflow uses Git sparse-checkout and `git pull` instead. Source code is MIT; map data and tiles are CC BY 4.0.
+GTADB explicitly asks reusers not to fetch live data or media from its website. This project uses Git sparse-checkout and Git updates from the source repository instead. See `LICENSE-DATA`.
 
-## Import the source data
+## Current imported data
 
-From the project root:
+The repository currently contains a normalized snapshot of **5,629 landmark records with usable game-map coordinates**. The upstream JSON has additional records without usable coordinates. Original record IDs, game X/Y coordinates, type tags and uncertainty tags are retained.
+
+The app labels records as community mapped, not independently verified. Entries marked unconfirmed remain labelled unconfirmed. A tag such as demolished or closed is shown as a condition, not silently treated as a verified current gameplay fact.
+
+## Refresh source files
+
+From the project root on a computer with Git and Node.js installed:
 
 ```bash
 npm run map:sync
 ```
 
-This downloads the source repository, copies the landmark JSON and latest available `yanis,*` tile set into `assets/gtadb-source/`, then creates:
+This clones or updates the upstream repository with sparse-checkout, copies the GTADB landmark file and Yanis 18 tiles, then rebuilds the app's normalized data and tile manifest.
 
-- `assets/gtadb-landmarks.json` — normalized community landmark catalogue
-- `assets/gtadb-tile-manifest.json` — tile-set name, zoom levels, file counts and x/y extents
-
-If you already synced the upstream source and only need to regenerate the app data:
+To rebuild after the source has already been synced:
 
 ```bash
 npm run map:build
 ```
 
-## Landmark record handling
+The importer writes:
+- `assets/gtadb-landmarks.json`
+- `assets/gtadb-tile-manifest.json`
 
-The importer preserves stable GTADB IDs, game-map coordinates, tags and the source's community status. It does not turn landmarks into hidden-loot claims. The current GTADB catalogue is a landmark dataset, not a complete database of cash stashes, weapon pickups, rare vehicles or other loot.
+## Coordinate and tile layout
 
-Each app record includes:
+GTADB game coordinates use X and Y game metres with an origin at the centre of a 32,768 × 32,768 map area (approximately -16,384 to +16,384 on each axis). Yanis 18 uses 256 × 256 JPEG tiles at zoom levels 0 through 5. At native zoom 5, the map scale is 1 pixel per game metre.
 
-- stable source ID
-- display name and district/area
-- source game-map X/Y coordinates
-- source tags
-- a community-mapped or unconfirmed label
-- CC BY 4.0 attribution
-
-The app must keep `unconfirmed`, `may-not-exist` and similar tags visible. Do not call a record verified unless it has been checked in the released game.
-
-## Tile layout discovered in the repository
-
-The selected source stores tiles as:
+Upstream tile filenames follow this order:
 
 ```text
-maps/tiles/6/yanis,<version>/<z>/<z>,<x>,<y>.jpg
+maps/tiles/6/yanis,18/{z}/{z},{y},{x}.jpg
 ```
 
-The importer records the exact available zoom levels and tile index extents. The app's current map canvas is still an explicitly labelled interaction preview; it is not yet a true geographic rendering of those tiles. The next engineering step is the native tile renderer and a coordinate-calibration check against known landmarks before exact pins are drawn.
+The app converts a landmark `(x, y)` to Leaflet map coordinates `[y, x]`, applies the GTADB origin and zoom scale, and requests the matching tile. The renderer uses the source's Yanis 18 community reconstruction; it is not an official Rockstar map.
 
-## Hidden-loot data is a separate dataset
+## Tile hosting note
 
-The GTADB landmark catalogue does not establish every hidden-loot location. Add loot only from reliable, attributable gameplay evidence and store its own category, coordinates, evidence link, screenshot rights, last-checked date and verification state. Rumors and hypotheses must never appear as confirmed loot.
+For development, the app requests tile images from the upstream GitHub raw repository. It does not scrape `gtadb.org` live endpoints. Before a public launch, move the tile files to an owned CDN or bundle a permitted tile package. Do not treat GitHub raw as a production tile CDN.
 
-## Licensing and fan-project disclaimer
+## Hidden loot and collectibles
 
-Retain the attribution: **GTA VI Map Tiles (CC BY 4.0) and GTA VI Landmarks Data (CC BY 4.0), gtadb.org and all contributors.** Identify adaptations. CC BY 4.0 does not grant rights to Rockstar's trademarks, game assets, screenshots or promotional artwork. This is an unofficial fan-made project and is not affiliated with, endorsed by or sponsored by Rockstar Games or Take-Two Interactive.
+GTADB is a landmark dataset, not a complete hidden-loot or collectible database. Add loot, rare vehicles, weapons or collectibles only when supported by reliable gameplay evidence. Each such record should include:
+- category and exact in-game coordinates
+- concise location instructions
+- source/evidence link and screenshot usage rights
+- verification state (verified, unconfirmed, or disputed)
+- date last checked
+
+Do not convert an ordinary landmark into a loot claim. Do not label community guesses as confirmed.
+
+## Fan-project disclaimer
+
+This is an unofficial fan-made companion project and is not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive. GTA and related marks belong to their respective owners.
