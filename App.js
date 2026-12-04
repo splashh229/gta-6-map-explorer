@@ -36,7 +36,7 @@ function MapCanvas({markers,onSelect,selected,onZoomChange}){
  const visible=markers.filter(m=>{const x=(m.x-center.x)*scale+size.w/2,y=(center.y-m.y)*scale+size.h/2;return x>-12&&x<size.w+12&&y>-12&&y<size.h+12;});
  const responder=useRef(null);
  if(!responder.current) responder.current=PanResponder.create({
-  onStartShouldSetPanResponder:()=>true,
+  onStartShouldSetPanResponder:()=>false,
   onMoveShouldSetPanResponder:(_,g)=>Math.abs(g.dx)+Math.abs(g.dy)>3,
   onPanResponderGrant:()=>{start.current=centerRef.current;},
   onPanResponderMove:(_,g)=>{const sc=Math.pow(2,zoomRef.current-5);setCenter({x:start.current.x-g.dx/sc,y:start.current.y+g.dy/sc});},
