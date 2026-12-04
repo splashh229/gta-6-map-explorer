@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-WORK="\${TMPDIR:-/tmp}/gtadb-source"
+WORK="/tmp/gtadb-source"
 DEST="$ROOT/assets/gtadb-source"
 if [ -d "$WORK/.git" ]; then git -C "$WORK" pull --ff-only; else git clone --filter=blob:none --sparse https://github.com/rolux/gtadb.org.git "$WORK"; fi
 git -C "$WORK" sparse-checkout set map/data/6 maps/tiles/6/yanis,18 LICENSE-DATA
