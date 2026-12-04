@@ -17,8 +17,9 @@ function Chip({label,active,onPress}){return <Pressable onPress={onPress} style=
 function TileMap({items,onSelect,selectedId}){
  const {width:screenWidth}=useWindowDimensions();
  const [size,setSize]=useState({width:screenWidth-24,height:390});
- const [zoom,setZoom]=useState(1);\n const [drag,setDrag]=useState({x:0,y:0});
- const [center,setCenter]=useState({x:-4000,y:2000});\n const [drag,setDrag]=useState({x:0,y:0});
+ const [zoom,setZoom]=useState(1);
+ const [drag,setDrag]=useState({x:0,y:0});
+ const [center,setCenter]=useState({x:-4000,y:2000});
  const centerRef=useRef(center); centerRef.current=center;
  const zoomRef=useRef(zoom); zoomRef.current=zoom;
  const pan=useRef({x:0,y:0});
