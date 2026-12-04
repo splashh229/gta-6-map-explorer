@@ -1,68 +1,50 @@
-# Map data setup and attribution
+# Map-data setup
 
-## Source selected
+## Source and license
 
-- Repository: https://github.com/rolux/gtadb.org
-- Landmark data: `map/data/6/landmarks.json`
-- Community map tiles: `maps/tiles/6/yanis,18/`
-- Licence: CC BY 4.0 for landmark data and map tiles
-- Required credit: **GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors** and **GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors**
+Upstream repository: https://github.com/rolux/gtadb.org
 
-GTADB explicitly asks reusers not to fetch live data or media from its website. This project uses Git sparse-checkout and Git updates from the source repository instead. See `LICENSE-DATA`.
+- Landmarks: `map/data/6/landmarks.json`
+- Map tiles: `maps/tiles/6/yanis,18/`
+- Data and tile license: CC BY 4.0
+- Attribution: **GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org** and **GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org**, gtadb.org and all contributors.
 
-## Current imported data
+The upstream README explicitly asks reusers not to fetch live data or media from gtadb.org. Use the Git repository and its history instead.
 
-The repository currently contains a normalized snapshot of **5,629 landmark records with usable game-map coordinates**. The upstream JSON has additional records without usable coordinates. Original record IDs, game X/Y coordinates, type tags and uncertainty tags are retained.
+## Current app integration
 
-The app labels records as community mapped, not independently verified. Entries marked unconfirmed remain labelled unconfirmed. A tag such as demolished or closed is shown as a condition, not silently treated as a verified current gameplay fact.
-
-## Refresh source files
-
-From the project root on a computer with Git and Node.js installed:
-
-```bash
-npm run map:sync
-```
-
-This clones or updates the upstream repository with sparse-checkout, copies the GTADB landmark file and Yanis 18 tiles, then rebuilds the app's normalized data and tile manifest.
-
-To rebuild after the source has already been synced:
-
-```bash
-npm run map:build
-```
-
-The importer writes:
-- `assets/gtadb-landmarks.json`
-- `assets/gtadb-tile-manifest.json`
-
-## Coordinate and tile layout
-
-GTADB game coordinates use X and Y game metres with an origin at the centre of a 32,768 × 32,768 map area (approximately -16,384 to +16,384 on each axis). Yanis 18 uses 256 × 256 JPEG tiles at zoom levels 0 through 5. At native zoom 5, the map scale is 1 pixel per game metre.
-
-Upstream tile filenames follow this order:
+The app loads the Yanis 18 raster tiles directly from the upstream GitHub raw repository in this development build. Tile naming is:
 
 ```text
 maps/tiles/6/yanis,18/{z}/{z},{y},{x}.jpg
 ```
 
-The app converts a landmark `(x, y)` to Leaflet map coordinates `[y, x]`, applies the GTADB origin and zoom scale, and requests the matching tile. The renderer uses the source's Yanis 18 community reconstruction; it is not an official Rockstar map.
+The map uses the GTADB game-coordinate plane. At zoom 5, one game metre equals one tile pixel; scale changes by powers of two at other zoom levels. The map uses X/Y in the range -16384 to +16384 and places landmark points using their original GTADB coordinates.
 
-## Tile hosting note
+The repository's tile ranges for Yanis 18 are:
+- z0: x 0–3, y 0–3
+- z1: x 1–6, y 1–6
+- z2: x 2–12, y 2–12
+- z3: x 5–24, y 5–25
+- z4: x 10–49, y 10–51
+- z5: x 21–99, y 21–103
 
-For development, the app requests tile images from the upstream GitHub raw repository. It does not scrape `gtadb.org` live endpoints. Before a public launch, move the tile files to an owned CDN or bundle a permitted tile package. Do not treat GitHub raw as a production tile CDN.
+## Refresh data on a computer
 
-## Hidden loot and collectibles
+```bash
+npm run map:sync
+```
 
-GTADB is a landmark dataset, not a complete hidden-loot or collectible database. Add loot, rare vehicles, weapons or collectibles only when supported by reliable gameplay evidence. Each such record should include:
-- category and exact in-game coordinates
-- concise location instructions
-- source/evidence link and screenshot usage rights
-- verification state (verified, unconfirmed, or disputed)
-- date last checked
+The script sparse-checks out the landmark file and tile directory, copies them under `assets/gtadb-source/`, and rebuilds normalized app data and the tile manifest.
 
-Do not convert an ordinary landmark into a loot claim. Do not label community guesses as confirmed.
+## Data integrity
 
-## Fan-project disclaimer
+GTADB landmarks describe community-mapped buildings and places. They do not establish hidden loot, weapon pickups, rare vehicle spawns or other game rewards. Keep unconfirmed labels visible. Treat each loot claim as a separate record with an evidence URL, screenshot rights, verification status and last-checked date. Never mark rumors as confirmed.
 
-This is an unofficial fan-made companion project and is not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive. GTA and related marks belong to their respective owners.
+## Production checklist
+
+Before public release, replace raw GitHub tile delivery with a delivery setup you control and are permitted to use; verify attribution and caching; test all zoom levels and coordinate calibration; check that each data tag is rendered correctly; and test device memory/network behavior.
+
+## Unofficial fan project
+
+This is an unofficial fan-made project, not affiliated with, endorsed by or sponsored by Rockstar Games or Take-Two Interactive. Their intellectual property and trademarks remain theirs.
