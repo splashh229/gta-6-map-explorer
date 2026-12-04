@@ -1,5 +1,9 @@
 name: Expo bundle check
 
+concurrency:
+  group: gta6-expo-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
@@ -17,5 +21,7 @@ jobs:
         run: npm install
       - name: Check Expo configuration
         run: npx expo config --type public
+      - name: Validate map and loot data
+        run: npm run validate:data
       - name: Bundle iOS and Android
         run: npx expo export --platform ios --platform android --output-dir dist
