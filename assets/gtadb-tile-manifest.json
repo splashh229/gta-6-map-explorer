@@ -5,14 +5,6 @@
   "tilePath": "maps/tiles/6/yanis,18",
   "tileSet": "yanis,18",
   "tileSize": 256,
-  "zoomLevels": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5
-  ],
   "tileFilePattern": "{z}/{z},{y},{x}.jpg",
   "coordinateSystem": "GTADB GTA VI game metres; X and Y range -16384 to +16384",
   "projection": {
@@ -21,7 +13,57 @@
     "metresPerPixelAtZoom5": 1,
     "zoomScale": "2^(z-5)"
   },
+  "zoomLevels": [
+    {
+      "z": 0,
+      "count": 16,
+      "minX": 0,
+      "maxX": 3,
+      "minY": 0,
+      "maxY": 3
+    },
+    {
+      "z": 1,
+      "count": 36,
+      "minX": 1,
+      "maxX": 6,
+      "minY": 1,
+      "maxY": 6
+    },
+    {
+      "z": 2,
+      "count": 121,
+      "minX": 2,
+      "maxX": 12,
+      "minY": 2,
+      "maxY": 12
+    },
+    {
+      "z": 3,
+      "count": 420,
+      "minX": 5,
+      "maxX": 25,
+      "minY": 5,
+      "maxY": 24
+    },
+    {
+      "z": 4,
+      "count": 1680,
+      "minX": 10,
+      "maxX": 51,
+      "minY": 10,
+      "maxY": 49
+    },
+    {
+      "z": 5,
+      "count": 6557,
+      "minX": 21,
+      "maxX": 103,
+      "minY": 21,
+      "maxY": 99
+    }
+  ],
   "tileAttribution": "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors",
   "landmarkAttribution": "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors",
-  "notes": "Tiles are loaded from the upstream GitHub raw repository in this development build. Move to an owned CDN or bundle a permitted tile package before public launch."
+  "notes": "Yanis 18 tile metadata from the upstream Git repository. The mobile app loads tiles from raw GitHub in this development build; move delivery to an owned CDN or permitted bundled package before public release."
 }
