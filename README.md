@@ -38,6 +38,24 @@ To refresh the community dataset and tiles on a computer with Git and internet a
 npm run map:sync
 ```
 
+## Create installable preview builds
+
+The repository includes EAS Build profiles. On a Mac or PC with Node.js:
+
+```bash
+npx eas-cli login
+npx eas-cli build --platform android --profile preview
+npx eas-cli build --platform ios --profile preview
+```
+
+The Android preview profile produces an installable APK. The iPhone preview uses internal distribution and requires an Apple Developer account and device provisioning. To build an iOS Simulator version instead:
+
+```bash
+npx eas-cli build --platform ios --profile simulator
+```
+
+These are build instructions; no signed installable package has been published yet.
+
 ## Next release work
 
 - Replace development raw-GitHub tile delivery with a production tile CDN / approved bundled asset workflow.
