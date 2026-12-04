@@ -38,8 +38,8 @@ function TileMap({items,onSelect,selectedId}){
  const responder=useMemo(()=>PanResponder.create({
   onStartShouldSetPanResponder:()=>false,
   onMoveShouldSetPanResponder:(_,g)=>Math.abs(g.dx)>3||Math.abs(g.dy)>3,
-  onPanResponderGrant:()=>{pan.current={x:0,y:0}},
-  onPanResponderMove:(_,g)=>{pan.current={x:g.dx,y:g.dy}},
+  onPanResponderGrant:()=>{pan.current={x:0,y:0};setDrag({x:0,y:0})},
+  onPanResponderMove:(_,g)=>{pan.current={x:g.dx,y:g.dy};setDrag({x:g.dx,y:g.dy})},
   onPanResponderRelease:(_,g)=>{
    const z=zoomRef.current, f=mppx(z), c=centerRef.current;
    setCenter({x:c.x-g.dx/f,y:c.y+g.dy/f});
