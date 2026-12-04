@@ -1,1 +1,292 @@
-[]
+[
+  {
+    "id": "loot-waxman-emerus",
+    "name": "Waxman Island container & office",
+    "category": "Rare vehicle / Cash / Weapon",
+    "region": "Vice City",
+    "location": "Waxman Island",
+    "summary": "A shipping container is reported to hide a purple Progen Emerus. An office nearby is reported to contain cash, a silenced pistol and a safe.",
+    "reward": "Progen Emerus, about $10,000, silenced pistol; safe code 5800",
+    "requirements": "Search the shipping containers and inspect the nearby office.",
+    "verification": "Community-reported · 1 walkthrough",
+    "sourceCount": 1,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://www.youtube.com/watch?v=ybLbnrwU7vY"
+    ],
+    "pinAccuracy": "Area only — no exact coordinates in the source."
+  },
+  {
+    "id": "loot-hidden-house",
+    "name": "Hidden two-storey house",
+    "category": "Cash / Weapon / Vehicle",
+    "region": "Vice City",
+    "location": "Vice City — exact street not published",
+    "summary": "A concealed two-storey property is reported to contain valuables, a safe, an assault rifle and a sports car.",
+    "reward": "Reported $30,000+ in cash and valuables, safe, assault rifle and sports car",
+    "requirements": "The source does not provide a precise street address.",
+    "verification": "Community-reported · 1 walkthrough",
+    "sourceCount": 1,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://www.youtube.com/watch?v=ybLbnrwU7vY"
+    ],
+    "pinAccuracy": "Unplaced — location is too vague for a map pin."
+  },
+  {
+    "id": "loot-teddy-factory",
+    "name": "Abandoned teddy bear factory",
+    "category": "Cash / Weapons / Collectible",
+    "region": "Grassrivers",
+    "location": "Southeast of Hamlet",
+    "summary": "An abandoned factory is reported to hold several pickups and a collectible card.",
+    "reward": "Reported $13,000, drugs, assault rifle, SMG and a card valued above $6,000",
+    "requirements": "Search the abandoned factory southeast of Hamlet.",
+    "verification": "Community-reported · 1 walkthrough",
+    "sourceCount": 1,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://www.youtube.com/watch?v=ybLbnrwU7vY"
+    ],
+    "pinAccuracy": "Area only — no exact coordinates in the source."
+  },
+  {
+    "id": "loot-saber-shipping",
+    "name": "Saber Shipping safe",
+    "category": "Weapon / Safe",
+    "region": "Vice City",
+    "location": "Saber Shipping",
+    "summary": "A pink MP5 variant is reported at the shipping property, with a safe in an upstairs office.",
+    "reward": "Pink MP5 variant; safe code 1122",
+    "requirements": "Check the upstairs office.",
+    "verification": "Community-reported · 1 walkthrough",
+    "sourceCount": 1,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://www.youtube.com/watch?v=ybLbnrwU7vY"
+    ],
+    "pinAccuracy": "Area only — no exact coordinates in the source."
+  },
+  {
+    "id": "loot-rv-bunker",
+    "name": "RV park bunker",
+    "category": "Weapons",
+    "region": "Vice City",
+    "location": "Southwest Vice City, across from an Ammu-Nation",
+    "summary": "A hatch at an RV park is reported to lead to a hidden bunker containing weapon pickups.",
+    "reward": "Rocket launcher, grenades and gold Type 9 SMG",
+    "requirements": "Find the hatch at the RV park.",
+    "verification": "Community-reported · 1 walkthrough",
+    "sourceCount": 1,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://www.youtube.com/watch?v=ybLbnrwU7vY"
+    ],
+    "pinAccuracy": "Area only — no exact coordinates in the source."
+  },
+  {
+    "id": "loot-port-vice-container",
+    "name": "Port Vice City yellow container",
+    "category": "Weapon",
+    "region": "Vice City",
+    "location": "Port Vice City",
+    "summary": "A yellow shipping container is reported to contain a weapon pickup during Chapter 3.",
+    "reward": "Mercenary LMG",
+    "requirements": "Chapter 3; Cut-Off Tool required.",
+    "verification": "Community-reported · 1 walkthrough",
+    "sourceCount": 1,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://www.youtube.com/watch?v=ybLbnrwU7vY"
+    ],
+    "pinAccuracy": "Area only — no exact coordinates in the source."
+  },
+  {
+    "id": "loot-tiger-motel",
+    "name": "Tiger motel encounter",
+    "category": "Weapons / Cash / Encounter",
+    "region": "Grassrivers",
+    "location": "Motel south of Hamlet",
+    "summary": "A motel room is reported to contain an escaped tiger. Clearing the encounter is said to reward cash and weapon pickups.",
+    "reward": "Reported $3,000, Molotovs and gold Kingfishers Laird 350 sniper rifle",
+    "requirements": "Clear the tiger encounter in the motel room.",
+    "verification": "Community-reported · 1 walkthrough",
+    "sourceCount": 1,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://www.youtube.com/watch?v=ybLbnrwU7vY"
+    ],
+    "pinAccuracy": "Area only — no exact coordinates in the source."
+  },
+  {
+    "id": "loot-skunk-ape-shack",
+    "name": "Skunk Ape shack",
+    "category": "Weapons / Easter egg",
+    "region": "Grassrivers",
+    "location": "Pelican Valley swamp",
+    "summary": "A shack tied to the Skunk Ape mystery is reported to contain two unusual weapon variants.",
+    "reward": "Gold Swamp Bait revolver and Cruel Huntsman SM-69 sniper",
+    "requirements": "Explore the shack in the Pelican Valley swamp.",
+    "verification": "Community-reported · 1 walkthrough",
+    "sourceCount": 1,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://www.youtube.com/watch?v=ybLbnrwU7vY"
+    ],
+    "pinAccuracy": "Area only — no exact coordinates in the source."
+  },
+  {
+    "id": "loot-watson-bay",
+    "name": "Parachute vehicle in a tree",
+    "category": "Weapon / Secret",
+    "region": "Leonida Keys",
+    "location": "Watson Bay",
+    "summary": "A vehicle hanging from a tree by a parachute is reported to drop a gold weapon when shot down.",
+    "reward": "Gold Turnt Nipper .38",
+    "requirements": "Locate and shoot down the suspended vehicle.",
+    "verification": "Community-reported · 1 walkthrough",
+    "sourceCount": 1,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://www.youtube.com/watch?v=ybLbnrwU7vY"
+    ],
+    "pinAccuracy": "Area only — no exact coordinates in the source."
+  },
+  {
+    "id": "loot-exotic-animals-front",
+    "name": "Exotic Animals Front parrot stash",
+    "category": "Cash / Safe",
+    "region": "Leonida Keys",
+    "location": "Key Lento",
+    "summary": "After the fight at the property, a caged parrot reportedly hints at a stash hidden behind a wall; an office safe adds to the take.",
+    "reward": "Reported total around $2,000",
+    "requirements": "Clear the fight, interact with the parrot and inspect the wall and office safe.",
+    "verification": "Community-reported · 1 walkthrough",
+    "sourceCount": 1,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://www.youtube.com/watch?v=ybLbnrwU7vY"
+    ],
+    "pinAccuracy": "Area only — no exact coordinates in the source."
+  },
+  {
+    "id": "loot-tallaloko-ritual",
+    "name": "Tallaloko ritual room",
+    "category": "Easter egg / Weapon / Valuables",
+    "region": "Lummox County",
+    "location": "Cabin west of Lake Tallaloko",
+    "summary": "A hidden keypad room is part of a multi-step mystery involving emails and four symbol clues around Leonida.",
+    "reward": "Tallaloko Knife and valuables reported worth more than $60,000",
+    "requirements": "Read the related emails, solve the symbol clues and enter code 7304.",
+    "verification": "Community-reported · 2 independent guides",
+    "sourceCount": 2,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://intoindiegames.com/walkthroughs/tips-tricks/grand-theft-auto-6-secret-ritual-room-tallaloko-knife-landmark-symbols-easter-egg/",
+      "https://gamerant.com/gta-6-four-horsemen-ritual-room-code-location/"
+    ],
+    "pinAccuracy": "Approximate area only — the source places the cabin west of the lake, not at an exact coordinate."
+  },
+  {
+    "id": "loot-ambrosia-motel",
+    "name": "Motel room 115 pistol",
+    "category": "Weapon",
+    "region": "Ambrosia",
+    "location": "Motel north of Ambrosia, room 115",
+    "summary": "A free pistol is reported on the nightstand in room 115.",
+    "reward": "Stoner K17 MCD pistol",
+    "requirements": "Search room 115 at the motel north of Ambrosia.",
+    "verification": "Community-reported · 1 walkthrough",
+    "sourceCount": 1,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://www.youtube.com/watch?v=ybLbnrwU7vY"
+    ],
+    "pinAccuracy": "Area only — no exact coordinates in the source."
+  },
+  {
+    "id": "loot-hogstars-warehouse",
+    "name": "Hogstars MC warehouse",
+    "category": "Weapon / Vehicle / Safe",
+    "region": "Ambrosia",
+    "location": "Hogstars MC warehouse",
+    "summary": "The warehouse is reported to contain a unique shotgun, a safe and a distinctive vehicle.",
+    "reward": "Final Chapter Shortstraw shotgun, safe and Bravado Devil's Rope Gauntlet",
+    "requirements": "Search the Hogstars MC warehouse.",
+    "verification": "Community-reported · 1 walkthrough",
+    "sourceCount": 1,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://www.youtube.com/watch?v=ybLbnrwU7vY"
+    ],
+    "pinAccuracy": "Area only — no exact coordinates in the source."
+  },
+  {
+    "id": "loot-port-gellhorn",
+    "name": "Port Gellhorn hidden pickups",
+    "category": "Weapons / Cash / Collectible",
+    "region": "Port Gellhorn",
+    "location": "June Warehouse, a backroom business front and Kingpin Bowling",
+    "summary": "Three Port Gellhorn interiors are reported to contain separate pickups: a warehouse stash, a business-front safe and a legendary shotgun.",
+    "reward": "SMG and $5,000 at June Warehouse in Chapter 2; another reported $5,000 safe; Gutterball Moreland 850 shotgun at Kingpin Bowling",
+    "requirements": "Search the named interiors; the June Warehouse pickup is reported in Chapter 2.",
+    "verification": "Community-reported · 1 walkthrough",
+    "sourceCount": 1,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://www.youtube.com/watch?v=ybLbnrwU7vY"
+    ],
+    "pinAccuracy": "Area only — each interior needs its own exact coordinate."
+  },
+  {
+    "id": "loot-dinosaur-mini-golf",
+    "name": "Dinosaur mini-golf batting cages",
+    "category": "Melee weapon / Collectible",
+    "region": "Kelly County",
+    "location": "Dinosaur mini-golf",
+    "summary": "A unique bat is reported inside the batting cages.",
+    "reward": "Buntosaurus bat",
+    "requirements": "Inspect the batting cages at the dinosaur mini-golf.",
+    "verification": "Community-reported · 1 walkthrough",
+    "sourceCount": 1,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://www.youtube.com/watch?v=ybLbnrwU7vY"
+    ],
+    "pinAccuracy": "Area only — no exact coordinates in the source."
+  },
+  {
+    "id": "loot-black-eagle-warehouse",
+    "name": "Black Eagle Ammu-Nation warehouse",
+    "category": "Weapon",
+    "region": "Leonida",
+    "location": "Warehouse next to Black Eagle Ammu-Nation",
+    "summary": "A rifle is reported to be hidden behind boxes that can be moved with a forklift.",
+    "reward": "M306 TMR rifle",
+    "requirements": "Use the forklift to move the boxes and reach the pickup.",
+    "verification": "Community-reported · 1 walkthrough",
+    "sourceCount": 1,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://www.youtube.com/watch?v=ybLbnrwU7vY"
+    ],
+    "pinAccuracy": "Area only — no exact coordinates in the source."
+  },
+  {
+    "id": "loot-industrial-weed-grow",
+    "name": "Industrial weed grow",
+    "category": "Weapons / Vehicle",
+    "region": "North Mariana County",
+    "location": "Industrial grow operation, North Mariana County",
+    "summary": "A guarded grow operation is reported to contain two weapons and a vehicle.",
+    "reward": "FF-SR sniper, Chronic Vatra SMG and Vapid Cultivator Sandking",
+    "requirements": "Expect heavy guard presence at the site.",
+    "verification": "Community-reported · 1 walkthrough",
+    "sourceCount": 1,
+    "sourceUrls": [
+      "https://www.gtavibes.com/guides/gta-6-secret-rooms-hidden-loot-locations",
+      "https://www.youtube.com/watch?v=ybLbnrwU7vY"
+    ],
+    "pinAccuracy": "Area only — no exact coordinates in the source."
+  }
+]
