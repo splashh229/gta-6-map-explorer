@@ -15,11 +15,15 @@ for (const [id, row] of Object.entries(raw)) {
   const tags = Array.isArray(row?.[6]) ? row[6].map(String) : [];
   const type = tags.find(t => knownTypes.has(t.toLowerCase())) || 'landmark';
   const uncertain = tags.some(t => /^(unconfirmed|\/\/may-not-exist|\/\/address-ambiguous)$/i.test(t));
+  const realWorldReference = typeof row?.[3] === 'string' ? row[3] : null;
   records.push({
     id, name: parts[0] && parts[0] !== '?' ? parts[0] : 'Unlabelled point ' + id,
     area: parts.slice(1).join(', ') || 'Leonida',
     type: type.charAt(0).toUpperCase() + type.slice(1), x: xy[0], y: xy[1], tags,
     status: uncertain ? 'Unconfirmed community entry' : 'Community mapped · not independently verified',
+    verification: uncertain ? 'Unconfirmed' : 'Community mapped',
+    source: 'GTA VI Landmarks Data (CC BY 4.0) — gtadb.org and contributors',
+    realWorldReference,
     condition: tags.includes('demolished') ? 'Possibly removed' : tags.includes('closed') ? 'Marked closed' : null
   });
 }
