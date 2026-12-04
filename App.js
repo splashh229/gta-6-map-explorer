@@ -35,7 +35,7 @@ function TileMap({items,onSelect,selectedId}){
   return px>-30&&px<size.width+30&&py>-30&&py<size.height+30;
  }).slice(0,350);
  const responder=useMemo(()=>PanResponder.create({
-  onStartShouldSetPanResponder:()=>true,
+  onStartShouldSetPanResponder:()=>false,
   onMoveShouldSetPanResponder:(_,g)=>Math.abs(g.dx)>3||Math.abs(g.dy)>3,
   onPanResponderGrant:()=>{pan.current={x:0,y:0}},
   onPanResponderMove:(_,g)=>{pan.current={x:g.dx,y:g.dy}},
