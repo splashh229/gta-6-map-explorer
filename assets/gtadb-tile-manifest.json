@@ -1,22 +1,12 @@
 {
   "ready": true,
-  "sourceRepository": "https://github.com/rolux/gtadb.org",
-  "landmarksPath": "map/data/6/landmarks.json",
-  "tilePath": "maps/tiles/6/yanis,18",
+  "source": "GTADB.ORG / GTA VI map tiles by contributors",
   "tileSet": "yanis,18",
   "tileSize": 256,
-  "tileFilePattern": "{z}/{z},{y},{x}.jpg",
-  "coordinateSystem": "GTADB GTA VI game metres; X and Y range -16384 to +16384",
-  "projection": {
-    "originX": -16384,
-    "originY": 16384,
-    "metresPerPixelAtZoom5": 1,
-    "zoomScale": "2^(z-5)"
-  },
+  "filePattern": "{z}/{z},{y},{x}.jpg",
   "zoomLevels": [
     {
       "z": 0,
-      "count": 16,
       "minX": 0,
       "maxX": 3,
       "minY": 0,
@@ -24,7 +14,6 @@
     },
     {
       "z": 1,
-      "count": 36,
       "minX": 1,
       "maxX": 6,
       "minY": 1,
@@ -32,7 +21,6 @@
     },
     {
       "z": 2,
-      "count": 121,
       "minX": 2,
       "maxX": 12,
       "minY": 2,
@@ -40,7 +28,6 @@
     },
     {
       "z": 3,
-      "count": 420,
       "minX": 5,
       "maxX": 25,
       "minY": 5,
@@ -48,7 +35,6 @@
     },
     {
       "z": 4,
-      "count": 1680,
       "minX": 10,
       "maxX": 51,
       "minY": 10,
@@ -56,14 +42,14 @@
     },
     {
       "z": 5,
-      "count": 6557,
       "minX": 21,
       "maxX": 103,
       "minY": 21,
       "maxY": 99
     }
   ],
-  "tileAttribution": "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors",
-  "landmarkAttribution": "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors",
-  "notes": "Yanis 18 tile metadata from the upstream Git repository. The mobile app loads tiles from raw GitHub in this development build; move delivery to an owned CDN or permitted bundled package before public release."
+  "mapWidth": 32768,
+  "mapHeight": 32768,
+  "coordinateFormula": "At zoom z: pixelsPerWorldUnit = 2^(z-5); tileX=floor((worldX+16384)*pixelsPerWorldUnit/256); tileY=floor((16384-worldY)*pixelsPerWorldUnit/256).",
+  "attribution": "GTA VI Map Tiles (CC BY 4.0), gtadb.org and all contributors"
 }
