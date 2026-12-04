@@ -34,5 +34,5 @@ const manifest = {
   attribution: 'GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors',
   note: 'The mobile app loads the community tiles from the upstream GitHub raw repository in this development build. Before public launch, move to an owned CDN or bundle a permitted tile package.'
 };
-fs.writeFileSync(output, JSON.stringify(manifest, null, 2) + '\\n');
+fs.writeFileSync(output, JSON.stringify(manifest, null, 2));
 console.log('Built Yanis 18 tile manifest: ' + levels.map(l=>'z'+l.z+' ('+l.count+' tiles)').join(', '));
