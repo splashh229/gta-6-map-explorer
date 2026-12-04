@@ -1,1 +1,27 @@
-{"ready":false,"source":"GTADB / gtadb.org","tileSet":null,"zoomLevels":[],"note":"Run npm run map:sync to import the community tile set."}
+{
+  "ready": true,
+  "sourceRepository": "https://github.com/rolux/gtadb.org",
+  "landmarksPath": "map/data/6/landmarks.json",
+  "tilePath": "maps/tiles/6/yanis,18",
+  "tileSet": "yanis,18",
+  "tileSize": 256,
+  "zoomLevels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "tileFilePattern": "{z}/{z},{y},{x}.jpg",
+  "coordinateSystem": "GTADB GTA VI game metres; X and Y range -16384 to +16384",
+  "projection": {
+    "originX": -16384,
+    "originY": 16384,
+    "metresPerPixelAtZoom5": 1,
+    "zoomScale": "2^(z-5)"
+  },
+  "tileAttribution": "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors",
+  "landmarkAttribution": "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org; gtadb.org and all contributors",
+  "notes": "Tiles are loaded from the upstream GitHub raw repository in this development build. Move to an owned CDN or bundle a permitted tile package before public launch."
+}
