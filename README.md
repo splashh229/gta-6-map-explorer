@@ -9,8 +9,7 @@ A free Expo / React Native companion app for iPhone and Android with a Vice City
 - Search by landmark, area, category or source ID
 - Category filters and tappable map pins
 - Location detail cards, saved places and found-place progress
-- A separate 17-entry hidden-loot and secrets checklist, with source links and local found tracking
-- A separate Loot screen with 17 sourced community reports, source links and explicit accuracy labels
+- A separate 17-entry hidden-loot and secrets checklist, with source links, accuracy labels and local found tracking
 - Local progress saved on the device with AsyncStorage
 - Import scripts and source attribution documentation
 
