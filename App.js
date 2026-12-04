@@ -15,7 +15,7 @@ function Chip({label,active,onPress}){return <Pressable onPress={onPress} style=
 function TileMap({items,onSelect,selectedId}){
  const {width:screenWidth}=useWindowDimensions();
  const [size,setSize]=useState({width:screenWidth-24,height:390});
- const [zoom,setZoom]=useState(1);
+ const [zoom,setZoom]=useState(1);\n const [drag,setDrag]=useState({x:0,y:0});
  const [center,setCenter]=useState({x:-4000,y:2000});
  const centerRef=useRef(center); centerRef.current=center;
  const zoomRef=useRef(zoom); zoomRef.current=zoom;
@@ -47,7 +47,7 @@ function TileMap({items,onSelect,selectedId}){
  }),[]);
  const zoomBy=delta=>setZoom(z=>Math.max(0,Math.min(5,z+delta)));
  return <View style={s.mapFrame} onLayout={e=>setSize({width:e.nativeEvent.layout.width,height:e.nativeEvent.layout.height})} {...responder.panHandlers}>
-  <View style={s.tileSurface}>
+  <View style={[s.tileSurface,{transform:[{translateX:drag.x},{translateY:drag.y}]}]}>
    {tiles.map(t=><Image key={t.key} source={{uri:tileUrl(zoom,t.x,t.y)}} resizeMode="stretch" style={{position:'absolute',width:256,height:256,left:t.left,top:t.top}} onError={()=>{}}/>)}
    {visible.map(m=>{
     const px=(m.x+16384)*scale-left,py=(16384-m.y)*scale-top;
