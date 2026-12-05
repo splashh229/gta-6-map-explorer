@@ -8,7 +8,7 @@ const C={bg:'#090B18',panel:'#14182B',panel2:'#1C2340',cyan:'#45E8FF',pink:'#FF4
 const MAP_W=32768, ZERO=16384, TILE=256, TILESET='yanis,18';
 const RANGES={0:{x0:0,x1:3,y0:0,y1:3},1:{x0:1,x1:6,y0:1,y1:6},2:{x0:2,x1:12,y0:2,y1:12},3:{x0:5,x1:25,y0:5,y1:24},4:{x0:10,x1:51,y0:10,y1:49},5:{x0:21,x1:103,y0:21,y1:99}};
 const SEED=LANDMARKS.map(m=>({...m,id:String(m.id)}));
-const isGenericLandmark=m=>/^(mapped landmark|unnamed landmark)(\\s|$)/i.test((m.name||'').trim());
+const isGenericLandmark=m=>/^(mapped landmark|unnamed landmark)(\s|$)/i.test((m.name||'').trim());
 const PIN_FILTERS=['All pins','Named places','Unidentified pins'];
 const FILTERS=['All',...Array.from(new Set(SEED.map(m=>m.type))).sort()];
 
