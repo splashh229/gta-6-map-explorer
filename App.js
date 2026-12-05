@@ -1,12 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { SafeAreaView, View, Text, TextInput, ScrollView, Pressable, StatusBar, StyleSheet, Image, PanResponder, Linking } from 'react-native';
+import { SafeAreaView, View, Text, TextInput, ScrollView, Pressable, StatusBar, StyleSheet, PanResponder, Linking } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LANDMARKS from './assets/landmarks';
 import LOOT_REPORTS from './assets/loot.json';
 
 const C={bg:'#090B18',panel:'#14182B',panel2:'#1C2340',cyan:'#45E8FF',pink:'#FF4FCB',white:'#F5F7FF',muted:'#929BB8',green:'#63E6A5',yellow:'#FFD166'};
-const MAP_W=32768, ZERO=16384, TILE=256, TILESET='yanis,18';
-const RANGES={0:{x0:0,x1:3,y0:0,y1:3},1:{x0:1,x1:6,y0:1,y1:6},2:{x0:2,x1:12,y0:2,y1:12},3:{x0:5,x1:25,y0:5,y1:24},4:{x0:10,x1:51,y0:10,y1:49},5:{x0:21,x1:103,y0:21,y1:99}};
+const ZERO=16384;
 const SEED=LANDMARKS.map(m=>({...m,id:String(m.id)}));
 const isGenericLandmark=m=>/^(mapped landmark|unnamed landmark)(\s|$)/i.test((m.name||'').trim());
 const PIN_FILTERS=['All pins','Named places','Unidentified pins'];
@@ -20,22 +19,7 @@ function MapCanvas({markers,onSelect,selected,onZoomChange}){
  const zoomRef=useRef(zoom); zoomRef.current=zoom;
  const start=useRef(center);
  const scale=Math.pow(2,zoom-5);
- const tileZ=Math.min(5,Math.max(0,Math.ceil(zoom)));
- const tileScale=Math.pow(2,tileZ-5);
- const displayTile=TILE*Math.pow(2,zoom-tileZ);
- const cpx=(center.x+ZERO)*scale;
- const cpy=(ZERO-center.y)*scale;
- const left=Math.floor((cpx-size.w/2)/displayTile);
- const right=Math.floor((cpx+size.w/2)/displayTile);
- const top=Math.floor((cpy-size.h/2)/displayTile);
- const bottom=Math.floor((cpy+size.h/2)/displayTile);
- const range=RANGES[tileZ];
- const tiles=[];
- for(let y=Math.max(top,range.y0);y<=Math.min(bottom,range.y1);y++){
-  for(let x=Math.max(left,range.x0);x<=Math.min(right,range.x1);x++){
-   tiles.push({x,y,key:`${tileZ}-${x}-${y}`,left:x*displayTile-cpx+size.w/2,top:y*displayTile-cpy+size.h/2,url:`https://raw.githubusercontent.com/rolux/gtadb.org/main/maps/tiles/6/${TILESET}/${tileZ}/${tileZ},${y},${x}.jpg`});
-  }
- }
+
  const visible=markers.filter(m=>{const x=(m.x-center.x)*scale+size.w/2,y=(center.y-m.y)*scale+size.h/2;return x>-12&&x<size.w+12&&y>-12&&y<size.h+12;});
  const responder=useRef(null);
  if(!responder.current) responder.current=PanResponder.create({
@@ -46,7 +30,7 @@ function MapCanvas({markers,onSelect,selected,onZoomChange}){
  });
  const zoomBy=(delta)=>{const next=Math.max(0,Math.min(5,Number((zoom+delta).toFixed(2))));setZoom(next);onZoomChange?.(next);};
  return <View style={s.mapFrame} onLayout={e=>setSize({w:e.nativeEvent.layout.width,h:e.nativeEvent.layout.height})} {...responder.current.panHandlers}>
-  {tiles.map(t=><Image key={t.key} source={{uri:t.url}} resizeMode="stretch" style={{position:'absolute',left:t.left,top:t.top,width:displayTile,height:displayTile}} />)}
+  <View pointerEvents="none" style={{position:'absolute',top:8,left:8,right:8,alignItems:'center'}}><Text style={{color:C.yellow,fontSize:9,fontWeight:'900',backgroundColor:'#080D1DDD',paddingHorizontal:8,paddingVertical:5,borderRadius:5}}>DIAGNOSTIC TEST: EXTERNAL MAP IMAGES OFF</Text></View>
   {visible.map(m=>{const x=(m.x-center.x)*scale+size.w/2,y=(center.y-m.y)*scale+size.h/2;const active=selected?.id===m.id;return <Pressable key={m.id} onPress={()=>onSelect(m)} style={[s.marker,{left:x-7,top:y-7,backgroundColor:active?C.pink:C.cyan,borderColor:active?C.white:'#07101F',width:active?16:11,height:active?16:11}]}/>;})}
   <View pointerEvents="none" style={s.mapAttribution}><Text style={s.mapAttributionText}>MAP TILES: GTADB.ORG • CC BY 4.0</Text></View>
   <View style={s.zoomControls}><Pressable onPress={()=>zoomBy(.5)} style={s.zoomButton}><Text style={s.zoomText}>＋</Text></Pressable><Pressable onPress={()=>zoomBy(-.5)} style={s.zoomButton}><Text style={s.zoomText}>−</Text></Pressable></View>
