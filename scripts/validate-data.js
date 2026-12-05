@@ -21,6 +21,11 @@ if (!Array.isArray(manifest.zoomLevels) || ![0,1,2,3,4,5].every(z => manifest.zo
 if (!((manifest.tileAttribution || manifest.attribution || '').includes('CC BY 4.0'))) errors.push('Missing map tile attribution.');
 if (!app.includes('raw.githubusercontent.com/rolux/gtadb.org') || !app.includes('PanResponder.create')) errors.push('Interactive map tile integration is missing.');
 if (!Array.isArray(loot)) errors.push('Loot catalogue must be a JSON array.');
+const genericCount = landmarks.filter(item => /^(mapped landmark|unnamed landmark)(\\s|$)/i.test((item.name || '').trim())).length;
+const namedCount = landmarks.length - genericCount;
+if (genericCount + namedCount !== landmarks.length) errors.push('Landmark classification counts do not reconcile.');
+if (!app.includes('PIN_FILTERS') || !app.includes('isGenericLandmark')) errors.push('Named / unidentified landmark filters are missing.');
+if (!app.includes('LOOT_REPORTS') || !app.includes('COMMUNITY-REPORTED LOOT')) errors.push('Separate sourced discovery reports are missing.');
 const lootIds = new Set();
 for (const item of loot) {
   if (!item.id || lootIds.has(item.id)) errors.push('Missing or duplicate loot id: ' + item.id);
