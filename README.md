@@ -7,7 +7,9 @@ A free Expo / React Native companion app for iPhone and Android, with a Vice Cit
 - Interactive Leonida map using GTADB community raster tiles
 - 5,629 imported community landmark records with map coordinates
 - Pin selection, landmark search, and category filtering
-- Landmark detail panel with source status
+- Landmark detail panel with source status and GTA map coordinates
+- Separate filters for named community places and unidentified community pins
+- Separate community-reported loot and discovery reports with source links and accuracy notes
 - Saved and found progress stored locally on the device
 - Map pan and zoom controls
 - Import scripts for refreshing the GTADB landmark catalogue and generating tile metadata
@@ -16,7 +18,9 @@ A free Expo / React Native companion app for iPhone and Android, with a Vice Cit
 
 The map uses the `yanis,18` tile set from the GTADB repository. Tiles are loaded from the source repository's raw GitHub files, not from the live gtadb.org website. The map uses GTADB's published world-coordinate transform and tile index ranges.
 
-The 5,629 records are community-mapped landmarks, **not** a complete hidden-loot database. The app does not label them as confirmed cash stashes, weapon pickups, rare vehicles, or collectibles. Hidden-loot entries must be separately researched, sourced, and verified in the released game.
+The 5,629 records are community-mapped landmarks, **not** a complete hidden-loot database. Generic records such as “Mapped landmark L123” are classified as unidentified pins; named records remain identified as community-supplied names, not independently verified in-game facts. The app keeps the two groups filterable and does not invent names for unidentified pins.
+
+The separate `assets/loot.json` catalogue contains community-reported loot and discovery leads. These reports are not independently verified, and entries without exact in-game coordinates are shown as text reports rather than map pins. Do not treat them as confirmed rewards or exact locations.
 
 ## Attribution and fan-project notice
 
